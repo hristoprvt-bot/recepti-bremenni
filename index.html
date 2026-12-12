@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 лесни рецепти за бременни — FitStart</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1f2421;
+      --muted: #5b635e;
+      --accent: #3d6b52;
+      --accent-dark: #2c4f3c;
+      --warm: #e9dfd1;
+      --border: #e5ddd2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      display: grid;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (min-width: 720px) {
+      .hero { grid-template-columns: 1.15fr 0.85fr; padding: 32px; }
+    }
+    .badge {
+      display: inline-block;
+      background: #e6f0ea;
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.15;
+    }
+    .lead { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+    .price-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .price { font-size: 28px; font-weight: 800; color: var(--ink); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .cover-box img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      background: var(--warm);
+    }
+    .section {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+    @media (min-width: 720px) { .section { padding: 28px; } }
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+    .calc-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+    }
+    .calc-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f3f7f4;
+      border: 1px solid #cfe0d5;
+      display: none;
+    }
+    .calc-result strong { font-size: 22px; color: var(--accent-dark); }
+    .products {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: var(--warm);
+      display: block;
+    }
+    .prod-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .prod-title { font-weight: 700; font-size: 16px; margin: 0; }
+    .prod-meta { color: var(--muted); font-size: 13px; margin: 0; }
+    .prod-price { font-weight: 800; font-size: 18px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">Дигитален PDF сборник</span>
+        <h1>100 лесни рецепти за домашно меню по време на бременност</h1>
+        <p class="lead">Балансирани идеи от солено до сладко с точни грамажи и калории, подходящи за натоварено ежедневие.</p>
+        <div class="price-row">
+          <span class="price">5,99 €</span>
+          <a id="main-buy-link" class="btn" href="#products">Купи за 5,99 €</a>
+        </div>
+      </div>
+      <div class="cover-box">
+        <img src="cover-bremenni.jpg" alt="100 лесни рецепти за бременни — корица" />
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <h2>Калориен калкулатор при бременност</h2>
+      <p class="sub">Ориентировъчна дневна енергия според триместъра и активността.</p>
+      <div class="calc-grid">
+        <div>
+          <label for="weight">Текущо тегло (кг)</label>
+          <input id="weight" type="number" min="40" max="180" value="65" />
+        </div>
+        <div>
+          <label for="height">Ръст (см)</label>
+          <input id="height" type="number" min="140" max="210" value="168" />
+        </div>
+        <div>
+          <label for="age">Възраст (г.)</label>
+          <input id="age" type="number" min="16" max="55" value="28" />
+        </div>
+        <div>
+          <label for="trimester">Триместър</label>
+          <select id="trimester">
+            <option value="0">1-ви триместър (+0 ккал)</option>
+            <option value="340" selected>2-ри триместър (+340 ккал)</option>
+            <option value="450">3-ти триместър (+450 ккал)</option>
+          </select>
+        </div>
+        <div>
+          <label for="activity">Активност</label>
+          <select id="activity">
+            <option value="1.2">Ниска (предимно седене)</option>
+            <option value="1.375" selected>Умерена (разходки 3–4 пъти/седм.)</option>
+            <option value="1.55">По-висока</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top: 14px;">
+        <button class="btn" type="button" onclick="calcCalories()">Изчисли дневните калории</button>
+      </div>
+      <div class="calc-result" id="calc-result"></div>
+    </section>
+
+    <section class="section" id="products">
+      <h2>Продукти и корици</h2>
+      <p class="sub">Сложи реалните линкове към продуктите си от Payhip вместо <code>#</code>.</p>
+      <div class="products">
+        <article class="prod-card">
+          <img src="cover-bremenni.jpg" alt="100 лесни рецепти за бременни" />
+          <div class="prod-body">
+            <h3 class="prod-title">100 лесни и вкусни домашни рецепти за бременни</h3>
+            <p class="prod-meta">От солено до сладко, с точни грамажи и калории.</p>
+            <div class="prod-price">5,99 €</div>
+            <a class="btn" href="#" target="_blank" rel="noopener">Вземи сборника</a>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="cover-protein.jpg" alt="50 вкусни рецепти с много протеин" />
+          <div class="prod-body">
+            <h3 class="prod-title">50 вкусни рецепти с много протеин + 10 нискокалорични сосчета</h3>
+            <p class="prod-meta">Допълнителен сборник за високопротеинови хранения.</p>
+            <div class="prod-price">Виж в Payhip</div>
+            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">Отвори продукта</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function calcCalories() {
+      const w = parseFloat(document.getElementById("weight").value);
+      const h = parseFloat(document.getElementById("height").value);
+      const age = parseFloat(document.getElementById("age").value);
+      const trimesterAdd = parseFloat(document.getElementById("trimester").value);
+      const act = parseFloat(document.getElementById("activity").value);
+      const out = document.getElementById("calc-result");
+
+      if (!w || !h || !age) {
+        out.style.display = "block";
+        out.innerHTML = "Моля, попълни тегло, ръст и възраст.";
+        return;
+      }
+
+      // Формула на Mifflin-St Jeor за жени + добавка за триместър
+      const bmr = 10 * w + 6.25 * h - 5 * age - 161;
+      const total = Math.round(bmr * act + trimesterAdd);
+
+      out.style.display = "block";
+      out.innerHTML = `Ориентировъчен прием: <strong>~${total} ккал / ден</strong><br><span style="color:#5b635e;font-size:13px;">Това е общ ориентир, не медицински съвет.</span>`;
+    }
+  </script>
+</body>
+</html>
