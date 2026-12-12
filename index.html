@@ -166,15 +166,6 @@
       box-shadow: 0 10px 22px rgba(184, 137, 60, 0.24);
     }
 
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--emerald);
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      border: 1px solid var(--border);
-    }
-
     .btn-outline {
       background: #ffffff;
       color: var(--emerald);
@@ -688,49 +679,6 @@
       justify-content: space-between;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 24, 20, 0.56);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 17px;
-      cursor: pointer;
-    }
-
     @media (min-width: 760px) {
       .nav-links { display: flex; }
       .dual-showcase { grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -766,7 +714,6 @@
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="btn btn-soft" onclick="openLinkModal()">Payhip линкове</button>
         <a href="#knigi" class="btn btn-primary">Купи сега</a>
       </div>
     </div>
@@ -821,7 +768,7 @@
                 <span style="font-size:12px; font-weight:600; color:var(--muted);">5 раздела · № 1–100</span>
               </div>
               <div class="book-cta-row" style="margin-top:14px;">
-                <a href="#" data-buy="pregnancy" class="btn btn-primary" onclick="handleBuyClick(event, 'pregnancy')">Купи сега · 5,99 €</a>
+                <a href="#knigi" data-buy="pregnancy" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Купи сега · 5,99 €</a>
                 <a href="#recepti" class="btn btn-outline" onclick="setCategoryFilter('pregnancy')">Виж рецепти</a>
               </div>
             </div>
@@ -864,7 +811,7 @@
                 <span style="font-size:12px; font-weight:600; color:var(--muted);">Калории + Протеин</span>
               </div>
               <div class="book-cta-row" style="margin-top:14px;">
-                <a href="#" data-buy="protein" class="btn btn-gold" onclick="handleBuyClick(event, 'protein')">Купи сега · 5,99 €</a>
+                <a href="#knigi" data-buy="protein" class="btn btn-gold" target="_blank" rel="noopener noreferrer">Купи сега · 5,99 €</a>
                 <a href="#recepti" class="btn btn-outline" onclick="setCategoryFilter('protein')">Виж рецепти</a>
               </div>
             </div>
@@ -980,7 +927,7 @@
               </div>
               <div class="catalog-footer">
                 <span class="catalog-price">5,99 €</span>
-                <a href="#" data-buy="pregnancy" class="btn btn-primary" onclick="handleBuyClick(event, 'pregnancy')">Купи сега</a>
+                <a href="#knigi" data-buy="pregnancy" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Купи сега</a>
               </div>
             </div>
 
@@ -1001,7 +948,7 @@
               </div>
               <div class="catalog-footer">
                 <span class="catalog-price">5,99 €</span>
-                <a href="#" data-buy="protein" class="btn btn-gold" onclick="handleBuyClick(event, 'protein')">Купи сега</a>
+                <a href="#knigi" data-buy="protein" class="btn btn-gold" target="_blank" rel="noopener noreferrer">Купи сега</a>
               </div>
             </div>
           </div>
@@ -1039,40 +986,18 @@
         <strong style="color:var(--ink);">FitStart</strong> · Онлайн книги за домашно и балансирано хранене.
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-soft" onclick="openLinkModal()">Настрой Payhip линкове</button>
         <a href="#knigi" class="btn btn-primary" style="padding:9px 16px; font-size:13px;">Купи сега</a>
       </div>
     </div>
   </footer>
 
-  <div id="linkModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-top">
-        <h3 id="modalTitle" style="font-size:24px;">Настрой Payhip линкове за „Купи сега“</h3>
-        <button type="button" class="close-btn" onclick="closeLinkModal()" aria-label="Затвори">×</button>
-      </div>
-      <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted);">
-        Постави реалните си Payhip линкове — запазват се автоматично в браузъра ти, за да тестваш бутоните „Купи сега“ веднага.
-      </p>
-
-      <div class="field" style="margin-bottom:12px;">
-        <label for="pregnancyUrlInput">Линк за „100 лесни рецепти за бременност“</label>
-        <input id="pregnancyUrlInput" type="url" placeholder="https://payhip.com/b/..." />
-      </div>
-
-      <div class="field" style="margin-bottom:16px;">
-        <label for="proteinUrlInput">Линк за „50 Вкусни Рецепти с Много Протеин + 10 Сосчета“</label>
-        <input id="proteinUrlInput" type="url" placeholder="https://payhip.com/b/..." />
-      </div>
-
-      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline" onclick="closeLinkModal()">Затвори</button>
-        <button type="button" class="btn btn-primary" onclick="savePayhipLinks()">Запази линковете</button>
-      </div>
-    </div>
-  </div>
-
   <script>
+    // Постави реалните си Payhip линкове тук (например "https://payhip.com/b/XXXXX"):
+    const PAYHIP_LINKS = {
+      pregnancy: "",
+      protein: ""
+    };
+
     const SAMPLE_RECIPES = [
       {
         category: 'pregnancy',
@@ -1195,60 +1120,33 @@
       `).join('');
     }
 
-    function getSavedLinks() {
-      return {
-        pregnancy: localStorage.getItem('fitstart_payhip_pregnancy') || '',
-        protein: localStorage.getItem('fitstart_payhip_protein') || ''
-      };
-    }
-
     function applyLinksToButtons() {
-      const links = getSavedLinks();
+      const pregUrl = (PAYHIP_LINKS.pregnancy || '').trim();
+      const protUrl = (PAYHIP_LINKS.protein || '').trim();
+
       document.querySelectorAll('[data-buy="pregnancy"]').forEach((el) => {
-        el.href = links.pregnancy || '#';
+        if (pregUrl) {
+          el.href = pregUrl;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+        } else {
+          el.href = '#knigi';
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+        }
       });
+
       document.querySelectorAll('[data-buy="protein"]').forEach((el) => {
-        el.href = links.protein || '#';
+        if (protUrl) {
+          el.href = protUrl;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+        } else {
+          el.href = '#knigi';
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+        }
       });
-    }
-
-    function handleBuyClick(event, key) {
-      const links = getSavedLinks();
-      const url = links[key];
-      if (!url) {
-        event.preventDefault();
-        openLinkModal(key);
-      }
-    }
-
-    function openLinkModal(focusKey) {
-      const links = getSavedLinks();
-      document.getElementById('pregnancyUrlInput').value = links.pregnancy;
-      document.getElementById('proteinUrlInput').value = links.protein;
-      document.getElementById('linkModal').classList.add('open');
-      if (focusKey === 'protein') {
-        document.getElementById('proteinUrlInput').focus();
-      } else {
-        document.getElementById('pregnancyUrlInput').focus();
-      }
-    }
-
-    function closeLinkModal() {
-      document.getElementById('linkModal').classList.remove('open');
-    }
-
-    function savePayhipLinks() {
-      const pregnancy = document.getElementById('pregnancyUrlInput').value.trim();
-      const protein = document.getElementById('proteinUrlInput').value.trim();
-
-      if (pregnancy) localStorage.setItem('fitstart_payhip_pregnancy', pregnancy);
-      else localStorage.removeItem('fitstart_payhip_pregnancy');
-
-      if (protein) localStorage.setItem('fitstart_payhip_protein', protein);
-      else localStorage.removeItem('fitstart_payhip_protein');
-
-      applyLinksToButtons();
-      closeLinkModal();
     }
 
     calculateCalories();
